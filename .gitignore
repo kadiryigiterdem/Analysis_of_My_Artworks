@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Environment variables
+.env
+
+# Machine learning model weights
+*.pt
+*.pth
+
+# Temporary files
+*.tmp
+
+# Private artwork images
+data/raw/images/
