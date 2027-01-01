@@ -1,0 +1,4 @@
+hypothesis,feature,test,statistic,p_value,effect_size_measure,effect_size,adjusted_p_value,reject_null_hypothesis,decision
+H1,Abstract similarity,Permutation test,-0.01177113521342904,0.0002,Cohen's d,-0.6628036422174767,0.0004,True,Reject H0
+H2,Saturation,Welch's t-test,-3.055053644905482,0.0024165431772474153,Cohen's d,-0.2705169050097224,0.0024165431772474153,True,Reject H0
+H3,Artwork type composition,Chi-square test,164.42647252833953,1.1269924246705315e-33,Cramér's V,0.5502828211869265,3.3809772740115944e-33,True,Reject H0
