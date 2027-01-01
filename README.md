@@ -53,6 +53,12 @@ In addition, the following stylistic similarity scores were calculated for each 
 
 The extracted CLIP image embeddings and stylistic similarity scores are stored as separate processed datasets.
 
+During artwork clustering analysis, Principal Component Analysis was applied to reduce the dimensionality of the normalized CLIP image embeddings while retaining at least 90% of the original embedding variance.
+
+K-means clustering was subsequently applied to the reduced embedding representations to identify groups of artworks exhibiting similar numerical visual and semantic characteristics.
+
+The generated cluster assignments, two-dimensional principal component coordinates, individual silhouette coefficients, and centroid distances are stored as a separate processed dataset.
+
 These numerical visual features allow visual similarities, artistic style evolution, statistical relationships, and hidden artwork groups to be investigated.
 
 ## Dataset Availability and Privacy
@@ -87,8 +93,19 @@ The project utilizes the following methods:
 - Temporal visual similarity and within-year visual diversity analysis
 - Temporal correlation analysis using Spearman correlation
 - Temporal linear regression analysis
-- Statistical hypothesis testing
-- Dimensionality reduction and unsupervised clustering
+- Statistical hypothesis testing using permutation testing
+- Statistical hypothesis testing using Welch's independent two-sample t-test
+- Categorical association analysis using the chi-square test of independence
+- Statistical effect size calculation using Cohen's d and Cramér's V
+- Multiple hypothesis testing correction using the Holm method
+- Dimensionality reduction using Principal Component Analysis
+- Cluster number evaluation using the elbow method and silhouette scores
+- Unsupervised artwork clustering using K-means
+- Individual silhouette coefficient analysis
+- Clustering stability and categorical agreement analysis using the Adjusted Rand Index
+- Categorical, temporal, and numerical visual analysis of discovered artwork clusters
+- Standardized cluster feature analysis
+- Representative artwork identification using cluster centroid distances
 
 ## Notebook Overview
 
@@ -99,6 +116,8 @@ The project utilizes the following methods:
 | [03_color_analysis.ipynb](notebooks/03_color_analysis.ipynb) | Numerical color feature extraction, color feature analysis, dominant color palette extraction, and representative color palette analysis. |
 | [04_clip_feature_extraction.ipynb](notebooks/04_clip_feature_extraction.ipynb) | CLIP image embedding extraction, stylistic similarity score calculation, feature dataset validation, and feature dataset preparation. |
 | [05_artistic_style_evolution.ipynb](notebooks/05_artistic_style_evolution.ipynb) | Temporal color feature analysis, temporal stylistic feature analysis, temporal visual similarity analysis, within-year visual diversity analysis, and temporal correlation and regression analysis. |
+| [06_statistical_hypothesis_testing.ipynb](notebooks/06_statistical_hypothesis_testing.ipynb) | Statistical hypothesis formulation, permutation testing, Welch's t-test, chi-square testing, effect size calculation, and multiple hypothesis testing correction. |
+| [07_artwork_clustering.ipynb](notebooks/07_artwork_clustering.ipynb) | Principal Component Analysis, cluster number evaluation, K-means clustering, silhouette analysis, clustering stability examination, cluster characteristic analysis, and representative artwork identification. |
 
 ## Processed Datasets
 
@@ -109,10 +128,17 @@ The project utilizes the following methods:
 | [color_palettes.csv](data/processed/color_palettes.csv) | Dominant RGB colors, color ranks, and relative color proportions. | 2614 |
 | [clip_embeddings.csv](data/processed/clip_embeddings.csv) | Normalized 512-dimensional CLIP image embeddings. | 543 |
 | [clip_style_scores.csv](data/processed/clip_style_scores.csv) | Eight CLIP-based stylistic similarity scores calculated using image-text cosine similarity. | 543 |
+| [artwork_clusters.csv](data/processed/artwork_clusters.csv) | Generated cluster assignments, two-dimensional principal component coordinates, individual silhouette coefficients, and centroid distances. | 543 |
 
 The processed datasets can be combined using the unique artwork identifier.
 
 The extracted numerical color features, dominant color palettes, CLIP image embeddings, and stylistic similarity scores allow subsequent analyses to be performed without requiring access to the original artwork images or repeating the feature extraction processes.
+
+The generated artwork cluster assignments allow the discovered artwork groups to be examined without repeating dimensionality reduction and clustering.
+
+The statistical hypothesis testing results and supporting statistical tables are stored in the [statistical hypothesis testing results directory](results/tables/statistical_hypothesis_testing/).
+
+The dimensionality reduction results, clustering evaluation metrics, cluster characteristics, and representative artwork identifiers are stored in the [artwork clustering results directory](results/tables/artwork_clustering/).
 
 ## Preliminary Findings
 
@@ -152,9 +178,58 @@ The extracted numerical color features, dominant color palettes, CLIP image embe
 
 These findings indicate that the visual and stylistic characteristics of the artwork collection have changed throughout the creation period. The observed changes are characterized by periods of relative visual stability, considerable visual transitions, and changes in within-year visual diversity rather than a single consistent temporal trend.
 
-These findings contribute to answering RQ1 and RQ2. Further analyses will investigate statistical significance and hidden artwork groups.
+### Statistical Hypothesis Testing
 
-The current findings are exploratory and do not establish statistical significance or causal relationships.
+- The artwork collection is divided into an early creation period consisting of 374 artworks created between 2018 and 2022 and a recent creation period consisting of 169 artworks created between 2023 and 2026.
+- The mean abstract similarity score decreases from approximately 0.2253 during the early creation period to 0.2136 during the recent creation period.
+- The permutation test indicates a statistically significant difference in mean abstract similarity scores, with a Holm-adjusted p-value of approximately 0.0004.
+- The standardized effect size associated with the difference in mean abstract similarity scores, measured using Cohen's d, is approximately -0.6628.
+- The mean saturation decreases from approximately 0.3746 during the early creation period to 0.3008 during the recent creation period.
+- Welch's t-test indicates a statistically significant difference in mean saturation values, with a Holm-adjusted p-value of approximately 0.0024.
+- The standardized effect size associated with the difference in mean saturation values, measured using Cohen's d, is approximately -0.2705.
+- The proportion of pixel artworks decreases from approximately 69.25% during the early creation period to 23.08% during the recent creation period.
+- The chi-square test indicates a statistically significant association between the aggregated artwork type categories and creation periods.
+- Cramér's V is approximately 0.5503, indicating a substantial association between the aggregated artwork type categories and creation periods.
+- All three investigated null hypotheses are rejected after applying Holm correction at the significance level of 0.05.
+
+These findings provide exploratory statistical evidence that the selected visual characteristics and artwork type composition differ across creation periods.
+
+However, the observed differences may partially reflect changes in artwork type composition, materials, and image representation rather than exclusively changes in artistic preferences.
+
+### Artwork Clustering
+
+- Principal Component Analysis reduces the dimensionality of the original CLIP image embeddings from 512 to 123 components while retaining approximately 90.09% of the original embedding variance.
+- The clustering configuration containing two clusters produces the highest mean silhouette score among the investigated configurations, although the configuration containing three clusters produces a very similar score.
+- The discovered clusters contain 231 and 312 artworks, corresponding to approximately 42.54% and 57.46% of the artwork collection, respectively.
+- Cluster 0 is predominantly composed of drawings and also contains a considerable proportion of posters and digital artworks, whereas Cluster 1 is predominantly composed of pixel artworks.
+- Drawings account for approximately 51.08% of Cluster 0, whereas pixel artworks account for approximately 90.71% of Cluster 1.
+- The clustering configuration assigns 283 of the 298 pixel artworks and 118 of the 123 drawings to their respective dominant clusters without directly utilizing the recorded artwork type labels.
+- Cluster 0 exhibits a more diverse material composition, whereas approximately 98.08% of the artworks assigned to Cluster 1 are created using digital materials.
+- The pixel-art-dominated cluster is particularly prominent during 2020 and 2021, followed by a consistent decrease in its relative representation throughout the subsequent creation years.
+- The pixel-art-dominated cluster exhibits higher mean saturation, lower mean color entropy, and higher mean abstract, minimalist, and colorful similarity scores.
+- The Adjusted Rand Index between the generated cluster assignments and the recorded artwork types is approximately 0.5631.
+- The identified representative artworks are consistent with the dominant artwork types and material compositions of the corresponding clusters.
+- The clustering stability examination produces an Adjusted Rand Index of 1.0 across all four investigated alternative random seeds, indicating identical cluster assignments up to cluster label permutation.
+- The relatively low overall mean silhouette score of approximately 0.1195 indicates limited separation between the discovered artwork groups.
+- A total of 72 artworks, corresponding to approximately 13.26% of the artwork collection, exhibit negative silhouette coefficients.
+
+These findings indicate that unsupervised machine learning can identify meaningful broad patterns within the artwork collection without directly utilizing the recorded artwork type or material labels.
+
+The categorical, temporal, and numerical visual characteristics of the discovered groups are consistent with several findings obtained during the previous exploratory data analysis, color analysis, and artistic style evolution analysis.
+
+However, the discovered groups partially reflect the existing artwork type and material compositions and exhibit considerable overlap in the reduced embedding space.
+
+Consequently, the discovered artwork groups are interpreted as exploratory representations of visual and semantic similarities within the artwork collection rather than definitive artistic style classifications.
+
+The combined findings contribute to answering all four research questions by providing descriptive, temporal, statistical, and unsupervised machine learning perspectives on the artwork collection.
+
+The exploratory data analysis and color analysis characterize the categorical, temporal, and numerical visual properties of the collection, whereas the artistic style evolution analysis identifies temporal patterns and changes in visual and stylistic characteristics.
+
+The statistical hypothesis testing results provide exploratory evidence of differences in selected visual characteristics and artwork type composition across creation periods.
+
+The artwork clustering results reveal broad patterns of visual and semantic similarity within the collection without directly utilizing the recorded artwork type or material labels.
+
+The findings remain specific to the analyzed artwork collection and do not establish causal relationships or universal artistic classifications.
 
 ### Selected Visualizations
 
@@ -185,6 +260,22 @@ The current findings are exploratory and do not establish statistical significan
 #### Temporal Feature Correlations
 
 ![Temporal Feature Correlations](results/figures/artistic_style_evolution/temporal_feature_correlations.png)
+
+#### Statistical Hypothesis Testing Results
+
+![Holm-Adjusted Hypothesis Test P-Values](results/figures/statistical_hypothesis_testing/adjusted_hypothesis_test_p_values.png)
+
+#### Artwork Type Composition by Creation Period
+
+![Artwork Type Composition by Creation Period](results/figures/statistical_hypothesis_testing/artwork_type_composition_by_period.png)
+
+#### Artwork Clusters in PCA Space
+
+![Artwork Clusters in PCA Space](results/figures/artwork_clustering/artwork_clusters_pca.png)
+
+#### Artwork Type Composition by Cluster
+
+![Artwork Type Composition by Cluster](results/figures/artwork_clustering/cluster_artwork_type_composition.png)
 
 ## Technologies
 
@@ -245,7 +336,21 @@ The project is currently under development as part of the DSA 210 course at Saba
 - [x] Within-year visual diversity analysis
 - [x] Temporal correlation and regression analysis
 - [x] Artistic style evolution analysis
-- [ ] Statistical hypothesis testing
-- [ ] Dimensionality reduction
-- [ ] Artwork clustering
+- [x] Statistical hypothesis formulation
+- [x] Abstract similarity permutation testing
+- [x] Saturation hypothesis testing
+- [x] Artwork type composition hypothesis testing
+- [x] Statistical effect size calculation
+- [x] Multiple hypothesis testing correction
+- [x] Statistical hypothesis testing
+- [x] Dimensionality reduction using Principal Component Analysis
+- [x] Cluster number evaluation
+- [x] K-means artwork clustering
+- [x] Individual silhouette coefficient analysis
+- [x] Clustering stability examination
+- [x] Cluster characteristic analysis
+- [x] Standardized cluster feature analysis
+- [x] Representative artwork identification
+- [x] Clustering result export and validation
+- [x] Artwork clustering analysis
 - [ ] Final evaluation and documentation
