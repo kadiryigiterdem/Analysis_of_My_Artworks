@@ -1,5 +1,7 @@
 # Analysis of My Artworks
 
+[View the Final Project Presentation](presentation/README.md)
+
 ## Project Overview
 
 The aim of this project is to analyze the artworks I have created over the years using data science and machine learning techniques. The dataset consists of 543 unique artworks created by me.
@@ -424,6 +426,14 @@ The requirements file specifies the package versions associated with the develop
 Random states are specified for the implemented stochastic analytical procedures where applicable.
 
 However, minor numerical differences may occur across different software versions, operating systems, and hardware configurations.
+
+## Final Presentation
+
+The final presentation summarizes the aim, motivation, research questions, dataset characteristics, implemented methodologies analytical findings, limitations, and conclusions of the project.
+
+The presentation consists of fifteen slides and can be examined directly through the following link without downloading any files.
+
+[View the Final Project Presentation](presentation/README.md)
 
 ## Project Status
 
