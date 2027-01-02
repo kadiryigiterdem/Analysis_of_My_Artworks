@@ -65,9 +65,15 @@ These numerical visual features allow visual similarities, artistic style evolut
 
 The original dataset consists of 543 unique artworks created by me. Since these artworks are part of my personal artistic collection, the complete image dataset is not publicly distributed.
 
-The original images are stored locally and excluded from the GitHub repository. The repository will provide the source code, selected metadata, extracted numerical features, statistical analyses, and research findings as the project progresses.
+The original images are stored locally and excluded from the GitHub repository.
 
-Selected artwork examples may be included for illustrative purposes. The published feature datasets allow the downstream analyses to be reproduced without requiring access to the original artwork collection.
+The repository provides the source code, artwork metadata, extracted numerical features, statistical analyses, generated visualizations, analytical result tables, and research findings.
+
+Selected artwork examples are included for illustrative purposes.
+
+The published processed datasets allow the downstream analyses to be reproduced without requiring access to the original artwork collection.
+
+However, the original image preprocessing and feature extraction procedures cannot be fully reproduced without access to the original artwork images.
 
 ## Image Selection
 
@@ -106,6 +112,7 @@ The project utilizes the following methods:
 - Categorical, temporal, and numerical visual analysis of discovered artwork clusters
 - Standardized cluster feature analysis
 - Representative artwork identification using cluster centroid distances
+- Integrated research question evaluation and analytical result interpretation
 
 ## Notebook Overview
 
@@ -118,6 +125,7 @@ The project utilizes the following methods:
 | [05_artistic_style_evolution.ipynb](notebooks/05_artistic_style_evolution.ipynb) | Temporal color feature analysis, temporal stylistic feature analysis, temporal visual similarity analysis, within-year visual diversity analysis, and temporal correlation and regression analysis. |
 | [06_statistical_hypothesis_testing.ipynb](notebooks/06_statistical_hypothesis_testing.ipynb) | Statistical hypothesis formulation, permutation testing, Welch's t-test, chi-square testing, effect size calculation, and multiple hypothesis testing correction. |
 | [07_artwork_clustering.ipynb](notebooks/07_artwork_clustering.ipynb) | Principal Component Analysis, cluster number evaluation, K-means clustering, silhouette analysis, clustering stability examination, cluster characteristic analysis, and representative artwork identification. |
+| [08_final_evaluation.ipynb](notebooks/08_final_evaluation.ipynb) | Analytical dataset validation, integrated research question evaluation, combined findings, limitations, future work, and overall project conclusion. |
 
 ## Processed Datasets
 
@@ -140,7 +148,7 @@ The statistical hypothesis testing results and supporting statistical tables are
 
 The dimensionality reduction results, clustering evaluation metrics, cluster characteristics, and representative artwork identifiers are stored in the [artwork clustering results directory](results/tables/artwork_clustering/).
 
-## Preliminary Findings
+## Research Findings
 
 ### Exploratory Data Analysis
 
@@ -231,51 +239,110 @@ The artwork clustering results reveal broad patterns of visual and semantic simi
 
 The findings remain specific to the analyzed artwork collection and do not establish causal relationships or universal artistic classifications.
 
-### Selected Visualizations
+### Research Question Summary
 
-#### Artwork Type Distribution
+| Research Question | Main Finding |
+|---|---|
+| RQ1: What are the characteristics of my artwork collection? | The collection exhibits considerable categorical, temporal, dimensional, and numerical color variation, with a predominance of pixel artworks and digital materials. |
+| RQ2: How has my artistic style evolved over time? | The visual and stylistic characteristics exhibit periods of relative visual stability, considerable transitions, and changes in within-year visual diversity. |
+| RQ3: Are changes in my artistic preferences statistically significant? | All three investigated null hypotheses are rejected after Holm correction, providing exploratory evidence of differences in selected visual characteristics and artwork type composition across creation periods. |
+| RQ4: Can machine learning discover hidden groups in my artworks? | Two broad artwork groups are identified through unsupervised machine learning, although the discovered groups exhibit considerable overlap. |
+
+A detailed evaluation of the research questions and the relationships between the analytical findings is provided in the [final evaluation notebook](notebooks/08_final_evaluation.ipynb).
+
+## Selected Visualizations
+
+### Artwork Type Distribution
 
 ![Artwork Type Distribution](results/figures/eda/artwork_type_distribution.png)
 
-#### Annual Artwork Distribution
+### Annual Artwork Distribution
 
 ![Annual Artwork Distribution](results/figures/eda/annual_artwork_distribution.png)
 
-#### Representative Collection Color Palette
+### Representative Collection Color Palette
 
 ![Representative Collection Color Palette](results/figures/color_analysis/collection_color_palette.png)
 
-#### Annual Standardized Stylistic Features
+### Annual Standardized Stylistic Features
 
 ![Annual Standardized Stylistic Features](results/figures/artistic_style_evolution/annual_standardized_style_heatmap.png)
 
-#### Annual Visual Similarity
+### Annual Visual Similarity
 
 ![Annual Visual Similarity](results/figures/artistic_style_evolution/annual_visual_similarity_heatmap.png)
 
-#### Annual Visual Diversity
+### Annual Visual Diversity
 
 ![Annual Visual Diversity](results/figures/artistic_style_evolution/annual_visual_diversity.png)
 
-#### Temporal Feature Correlations
+### Temporal Feature Correlations
 
 ![Temporal Feature Correlations](results/figures/artistic_style_evolution/temporal_feature_correlations.png)
 
-#### Statistical Hypothesis Testing Results
+### Statistical Hypothesis Testing Results
 
 ![Holm-Adjusted Hypothesis Test P-Values](results/figures/statistical_hypothesis_testing/adjusted_hypothesis_test_p_values.png)
 
-#### Artwork Type Composition by Creation Period
+### Artwork Type Composition by Creation Period
 
 ![Artwork Type Composition by Creation Period](results/figures/statistical_hypothesis_testing/artwork_type_composition_by_period.png)
 
-#### Artwork Clusters in PCA Space
+### Artwork Clusters in PCA Space
 
 ![Artwork Clusters in PCA Space](results/figures/artwork_clustering/artwork_clusters_pca.png)
 
-#### Artwork Type Composition by Cluster
+### Artwork Type Composition by Cluster
 
 ![Artwork Type Composition by Cluster](results/figures/artwork_clustering/cluster_artwork_type_composition.png)
+
+## Limitations
+
+The dataset consists exclusively of artworks created by a single individual. Consequently, the findings are specific to the analyzed artwork collection.
+
+The artwork type, material, and creation year distributions are imbalanced, which may influence collection-level statistics and temporal relationships.
+
+Each artwork is represented by a single image. Numerical visual features may therefore be influenced by image acquisition conditions and may not capture all characteristics of individual artworks.
+
+The CLIP image embeddings and stylistic similarity scores depend on the characteristics of the pretrained model and the selected textual descriptions.
+
+The statistical hypothesis testing results provide exploratory evidence of selected differences across creation periods but do not establish causal relationships.
+
+The relatively low silhouette scores indicate considerable overlap between the discovered artwork groups.
+
+The original artwork images are not publicly distributed, limiting the reproducibility of the original image preprocessing and feature extraction stages.
+
+A more detailed discussion of the methodological limitations is provided in the individual analytical notebooks and the final evaluation notebook.
+
+## Future Work
+
+Potential extensions of the project include:
+
+- Expanding the artwork collection with artworks created during subsequent years.
+- Incorporating additional metadata associated with artistic techniques and artwork subjects.
+- Utilizing multiple images to represent three-dimensional artworks.
+- Investigating alternative pretrained image representation models.
+- Examining temporal relationships while accounting for artwork type and material composition.
+- Evaluating alternative dimensionality reduction and clustering algorithms.
+- Investigating relationships between subjective artistic evaluations and numerical visual representations.
+
+## Conclusion
+
+This project investigated the characteristics, temporal evolution, statistical relationships, and hidden visual patterns of a personal artwork collection consisting of 543 unique artworks created between 2018 and 2026.
+
+Exploratory data analysis and color analysis identified the dominant characteristics of the artwork collection.
+
+Temporal visual analysis revealed periods of relative visual stability, considerable visual transitions, and changes in within-year visual diversity.
+
+Statistical hypothesis testing provided exploratory evidence of statistically significant differences in selected visual characteristics and artwork type composition across creation periods.
+
+Unsupervised machine learning identified two broad artwork groups exhibiting meaningful differences in categorical, temporal, and numerical visual characteristics.
+
+The combined findings address all four research questions and demonstrate how data science and machine learning techniques can provide complementary quantitative perspectives on personal artistic development.
+
+The results remain specific to the analyzed artwork collection and should be interpreted in the context of the identified methodological limitations.
+
+Overall, the project provides a quantitative exploration of my artistic development and identifies patterns, relationships, and similarities that may not be immediately apparent through subjective observation.
 
 ## Technologies
 
