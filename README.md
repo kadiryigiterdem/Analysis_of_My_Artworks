@@ -381,6 +381,50 @@ The pretrained CLIP ViT-B/32 model is downloaded automatically when it is loaded
 
 The original artwork images are required to execute the image preprocessing and feature extraction stages. Subsequent analyses will use the processed numerical datasets.
 
+## Reproducibility
+
+The project is organized into eight Jupyter notebooks representing the successive analytical stages.
+
+The original artwork images are required to reproduce the original image preprocessing and image-based feature extraction procedures.
+
+However, the processed datasets included in the repository allow the downstream analyses to be performed without access to the original artwork images.
+
+### Execution Using the Published Datasets
+
+After creating the Python environment and installing the required dependencies, the following notebooks can be executed using the published processed datasets:
+
+1. `02_exploratory_data_analysis.ipynb`
+2. `05_artistic_style_evolution.ipynb`
+3. `06_statistical_hypothesis_testing.ipynb`
+4. `07_artwork_clustering.ipynb`
+5. `08_final_evaluation.ipynb`
+
+The numerical color features and dominant color palettes generated during color analysis are provided in the processed datasets.
+
+The CLIP image embeddings and stylistic similarity scores are also provided, eliminating the need to repeat the CLIP feature extraction process.
+
+### Execution Using the Original Artwork Images
+
+If the original artwork images are available, they should be placed in the following directory:
+
+`data/raw/images/`
+
+The eight notebooks can then be executed in their numerical order.
+
+The artwork image filenames and metadata records must correspond to the same artwork identifiers.
+
+The original artwork images are excluded from the public repository to preserve the privacy of the personal artwork collection.
+
+### Reproducibility Limitations
+
+The project was developed using Python 3.11.9 in a Windows environment.
+
+The requirements file specifies the package versions associated with the development environment.
+
+Random states are specified for the implemented stochastic analytical procedures where applicable.
+
+However, minor numerical differences may occur across different software versions, operating systems, and hardware configurations.
+
 ## Project Status
 
 The project is currently under development as part of the DSA 210 course at Sabancı University.
